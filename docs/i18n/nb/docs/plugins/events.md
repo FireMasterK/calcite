@@ -260,7 +260,7 @@ Hver tick utløser opptil 16 `"status_ping"`- og 16 `"pre_auth"`-hendelser. En k
 | `"tab_complete"` | nei | `player`, `command`, `suggestions`* |
 | `"player_teleport"` | ja | `player`, `from`, `to`*, `to_world`*, `cause`, `relatives` |
 | `"player_change_world"` | nei | `player`, `from`, `to` |
-| `"player_respawn"` | nei | `player`, `world`*, `at`*, `reason` |
+| `"player_respawn"` | nei | `player`, `world`*, `at`*, `reason`, `bed_spawn`, `anchor_spawn`, `missing_respawn_block`, `cause` |
 | `"player_death"` | nei | `player`, `pos`, `drops`*, `xp`*, `source`?, `attacker`?, `direct`?, `killer`?, `weapon`? |
 | `"player_chat"` | ja | `player`, `message`, `filter_mask`*?, `excluded_recipients`*? |
 | `"command_preprocess"` | ja | `player`?, `command`* |
@@ -370,7 +370,7 @@ Med `handled` alene blir gjenstanden i hånden til spilleren. Se [gjenstandstran
 
 `"virtual_interact"` forteller pluginen som spawnet en [entitet som bare finnes i pakker](virtual-objects.md), at en spiller angrep eller brukte den. `object` er handlet til det virtuelle objektet. `hand`, `hit` (i forhold til entiteten) og `secondary` (om spilleren sniker) mangler ved angrep. Alle tre er bare det klienten påstår, så kontroller alt som har noe å si.
 
-`"player_respawn"` utløses før serveren sender respawnpakken, også etter rulleteksten i Enden. En håndterer kan endre `world` og `at` for denne gangen uten å endre lagret spawnpunkt. `"player_change_world"` utløses etter at spilleren går inn i en annen verden, også ved respawn.
+`"player_respawn"` utløses før serveren sender respawnpakken, også etter rulleteksten i Enden. En håndterer kan endre `world` og `at` for denne gangen uten å endre lagret spawnpunkt. `"player_change_world"` utløses etter at spilleren går inn i en annen verden, også ved respawn. Fra 1.190 sier `bed_spawn` og `anchor_spawn` om de respawner ved sengen eller respawn-ankeret sitt, og `missing_respawn_block` om blokken som satte respawnpunktet mangler, er blokkert eller har gått tom for ladninger, slik at de i stedet går til verdens spawnpunkt. `cause` (`RespawnReason`) sier hvorfor de respawner: `death` eller `end_portal`. Eldre hoster utelater disse feltene.
 
 `"player_death"` utløses når en spiller dør, i regionen der spilleren døde. `source` er skadetypen. `attacker` er den påloggede spilleren som forårsaket den dødelige skaden, og `killer` er spilleren serveren gir æren for drapet. Det kan være to forskjellige: En spiller som blir dyttet ut i lava, har en `killer`, men ingen `attacker`. `weapon` er et øyeblikksbilde av våpenet `killer` hadde da det skjedde. `direct` forteller om den som forårsaket skaden, også påførte den selv, så verdien er usann for en pil. Alle fem kan mangle.
 

@@ -111,7 +111,7 @@ import plugin.abi_v1.{EVENT_VIRTUAL_MENU, LOOT_ACTION_RESUME, LOOT_ACTION_ROLL, 
 import plugin.abi_v1.{EVENT_JUKEBOX_PLAYLIST_ADVANCE}
 import plugin.abi_v1.{EVENT_PLAYER_BOXES_CHANGED}
 import plugin.abi_v1.{EVENT_BLOCK_FORM, EVENT_BLOCK_PLACED, EVENT_BLOCK_PLACE, EVENT_CRAFT_ITEM, EVENT_INVENTORY_CLICK, EVENT_ITEM_DROP, EVENT_PLAYER_DROP_RESULT, EVENT_RECIPE_BOOK_PLACE, EVENT_PLAYER_ATTACK_BLOCK, EVENT_PLAYER_ATTACK_ENTITY, EVENT_PLAYER_BLOCK_CONTACT, EVENT_PLAYER_SPIN_CONTACT, EVENT_PLAYER_CRAFTED, EVENT_PLAYER_EFFECT_REMOVED, EVENT_PLAYER_INTERACT_BLOCK, EVENT_PLAYER_INTERACT_ENTITY, EVENT_PLAYER_USE_ITEM}
-import plugin.abi_v1.{EVENT_PLAYER_ACTION, EVENT_PLAYER_CHANGE_SERVER, EVENT_PLAYER_CHANGE_WORLD, EVENT_PLAYER_EQUIPMENT_CHANGED, EVENT_PLAYER_ADMISSION, EVENT_PLAYER_INITIAL_SPAWN, EVENT_PLAYER_RESPAWN}
+import plugin.abi_v1.{EVENT_PLAYER_ACTION, EVENT_PLAYER_CHANGE_SERVER, EVENT_PLAYER_CHANGE_WORLD, EVENT_PLAYER_EQUIPMENT_CHANGED, EVENT_PLAYER_ADMISSION, EVENT_PLAYER_INITIAL_SPAWN, EVENT_PLAYER_RESPAWN, RESPAWN_REASON_DEATH, RESPAWN_REASON_END_PORTAL}
 import plugin.abi_v1.{EVENT_STRUCTURE_PLACED, EVENT_WEATHER_CHANGE}
 import plugin.abi_v1.{EVENT_GAME_RULE_CHANGE, EVENT_WORLD_STATE_CHANGE, STATE_CAUSE_CLIENT, STATE_CAUSE_COMMAND, STATE_CAUSE_CYCLE, STATE_CAUSE_MANAGEMENT, STATE_CAUSE_PLUGIN, STATE_CAUSE_SLEEP, STATE_CAUSE_TEST, WORLD_FLAG_FIXED_TIME, WORLD_FLAG_HARDCORE, WORLD_FLAG_HAS_CLOCK, WORLD_FLAG_HAS_WEATHER, WORLD_FLAG_PVP, WORLD_FLAG_RAINING, WORLD_FLAG_SPAWNING, WORLD_FLAG_THUNDERING, WORLD_FLAG_TIME_RUNNING, WORLD_STATE_FIELD_DIFFICULTY, WORLD_STATE_FIELD_PVP, WORLD_STATE_FIELD_SPAWNING, WORLD_STATE_FIELD_TIME, WORLD_STATE_FIELD_TIME_RUNNING, WORLD_STATE_FIELD_WEATHER}
 import plugin.abi_v1.{EVENT_COMMAND_PREPROCESS, EVENT_PLAYER_SIGN_COMMAND, EVENT_PLAYER_TELEPORT, TELEPORT_CAUSE_CHORUS_FRUIT, TELEPORT_CAUSE_COMMAND, TELEPORT_CAUSE_ENDER_PEARL, TELEPORT_CAUSE_PLUGIN, TELEPORT_CAUSE_PORTAL}
@@ -1338,6 +1338,9 @@ struct Prepare {
     // Whether the spawn ticket's been added, and whether the chunks around the place are full.
     ticketed: bool = false
     ready: bool = false
+    // Whether the place is the player's bed or respawn anchor.
+    bed_spawn: bool = false
+    anchor_spawn: bool = false
     // The player's data as it was read, if they have any.
     data: JavaHashMap<String, Tag>? = none
     // The dimension the place is in, by its place in the world's: where they were saved, or the
@@ -136110,6 +136113,8 @@ impl Network {
         con.prepare.rerouted = true
         con.prepare.found = false
         con.prepare.block = false
+        con.prepare.bed_spawn = false
+        con.prepare.anchor_spawn = false
         return true
     }
 
@@ -178113,11 +178118,15 @@ impl Network {
                 con.prepare.dim = d
                 con.prepare.y_rot = yaw
                 con.prepare.x_rot = pitch
+                con.prepare.bed_spawn = bed
+                con.prepare.anchor_spawn = anchor
                 con.prepare.place(px, py, pz)
                 self.respawned(mut con)
             },
             none => {
                 con.prepare.missing = true
+                con.prepare.bed_spawn = false
+                con.prepare.anchor_spawn = false
                 self.world_respawn(mut con)
             },
         }
@@ -178888,16 +178897,25 @@ impl Network {
 
     fn respawn_destination(mut self, con: mut Connection) -> (usize, f64, f64, f64) {
         let vanilla = (con.prepare.dim, con.prepare.x, con.prepare.y, con.prepare.z)
+        let bed_spawn = con.prepare.bed_spawn
+        let anchor_spawn = con.prepare.anchor_spawn
+        let missing = con.prepare.missing
+        let cause = if con.prepare.keep_all { RESPAWN_REASON_END_PORTAL } else { RESPAWN_REASON_DEATH }
         if not self.plugins_listen(EVENT_PLAYER_RESPAWN) { return vanilla }
         let (d, x, y, z) = vanilla
         // lend_moved leaves a placeholder without the player's spawn choice.
         let reason = if con.prepare.keep_all { "end" } else if con.prepare.rerouted { "default" } else { con.prepare.respawn_source }
+        // `lend_moved` puts a fresh connection in `con`, so what the event says is read before it.
         let lent = self.lend_moved(mut con)
         if not lent { return vanilla }
         var fields = JavaHashMap<String, Tag>()
         fields.insert(String("player"), Tag.Long(i64.wrap(plugin_player(con))))
         fields.insert(String("world"), Tag.Long(i64.wrap(self.plugin_world_handle(d))))
         fields.insert(String("at"), Tag.List([Tag.Double(x), Tag.Double(y), Tag.Double(z)]))
+        fields.insert(String("bed_spawn"), Tag.Byte(if bed_spawn { 1 } else { 0 }))
+        fields.insert(String("anchor_spawn"), Tag.Byte(if anchor_spawn { 1 } else { 0 }))
+        fields.insert(String("missing_respawn_block"), Tag.Byte(if missing { 1 } else { 0 }))
+        fields.insert(String("cause"), Tag.Int(i32.wrap(cause)))
         fields.insert(String("reason"), Tag.Str(String(reason)))
         let outcome = self.slot_event(con.conn.slot(), EVENT_PLAYER_RESPAWN, fields, true)
         self.take_lent(mut con, lent)

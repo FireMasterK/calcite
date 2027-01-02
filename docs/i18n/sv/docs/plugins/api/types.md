@@ -1348,6 +1348,16 @@ Varför en varelse blir en annan i `entity_convert`. Senare versioner kan lägga
 | `growth` | 6 | Ett grodyngel växte upp. |
 | `shearing` | 7 | En svampko klipptes. |
 
+### RespawnReason
+
+Varför en spelare återuppstår, i `player_respawn`. Senare versioner kan lägga till fler.
+
+| Värde | Nummer | Betydelse |
+| --- | --- | --- |
+| `death` | 0 | Spelaren dog och valde att återuppstå. |
+| `end_portal` | 1 | Spelaren återvände genom End-portalen efter eftertexterna. |
+| `plugin` | 2 | En plugin eller ett kommando lät spelaren återuppstå. |
+
 ## Layouter {#layouts}
 
 Layouter är fasta little-endian-poster, likadana i C, Calx och WASM. Förskjutningar och storlekar anges i byte.

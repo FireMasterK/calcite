@@ -1348,6 +1348,16 @@ Por qué una criatura se convierte en otra en `entity_convert`. Versiones poster
 | `growth` | 6 | Un renacuajo creció. |
 | `shearing` | 7 | Una champivaca fue esquilada. |
 
+### RespawnReason
+
+Por qué reaparece un jugador, en `player_respawn`. Las versiones posteriores pueden añadir más.
+
+| Valor | Número | Significado |
+| --- | --- | --- |
+| `death` | 0 | El jugador murió y eligió reaparecer. |
+| `end_portal` | 1 | El jugador volvió a través del portal del End tras los créditos. |
+| `plugin` | 2 | Un plugin o comando hizo reaparecer al jugador. |
+
 ## Disposiciones {#layouts}
 
 Las disposiciones son registros fijos little-endian, iguales en C, Calx y WASM. Los desplazamientos y tamaños se expresan en bytes.

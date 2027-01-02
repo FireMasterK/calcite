@@ -260,7 +260,7 @@ pub fn lost(ctx: RegionCtx, e: Event) ! AbiError {
 | `"tab_complete"` | 否 | `player`、`command`、`suggestions`* |
 | `"player_teleport"` | 是 | `player`、`from`、`to`*、`to_world`*、`cause`、`relatives` |
 | `"player_change_world"` | 否 | `player`、`from`、`to` |
-| `"player_respawn"` | 否 | `player`、`world`*、`at`*, `reason` |
+| `"player_respawn"` | 否 | `player`、`world`*、`at`*, `reason`, `bed_spawn`, `anchor_spawn`, `missing_respawn_block`, `cause` |
 | `"player_death"` | 否 | `player`、`pos`、`drops`*、`xp`*、`source`?、`attacker`?、`direct`?、`killer`?、`weapon`? |
 | `"player_chat"` | 是 | `player`、`message`、`filter_mask`*?、`excluded_recipients`*? |
 | `"command_preprocess"` | 是 | `player`?、`command`* |
@@ -370,7 +370,7 @@ pub fn corner(ctx: RegionCtx, e: Event) ! AbiError {
 
 `"virtual_interact"` 通知生成某个[纯数据包实体](virtual-objects.md)的插件，有玩家攻击或使用了它。`object` 是虚拟对象的句柄。攻击时没有 `hand`、`hit`（相对于实体的位置）和 `secondary`（是否潜行），而且这三个字段都只是客户端的说法，因此重要的内容都要检查。
 
-`"player_respawn"` 在服务器发送重生数据包之前触发，也适用于末地通关字幕之后的重生。处理函数可以修改本次重生的 `world` 和 `at`，不会改变已保存的重生点。`"player_change_world"` 在玩家进入另一个世界后触发，也包括因重生进入另一个世界。
+`"player_respawn"` 在服务器发送重生数据包之前触发，也适用于末地通关字幕之后的重生。处理函数可以修改本次重生的 `world` 和 `at`，不会改变已保存的重生点。`"player_change_world"` 在玩家进入另一个世界后触发，也包括因重生进入另一个世界。 自 1.190 起，`bed_spawn` 和 `anchor_spawn` 表示玩家是否在自己的床或重生锚上重生，`missing_respawn_block` 表示设置其重生点的方块是否缺失、被阻挡或已耗尽充能，因而改为前往世界出生点。`cause`（`RespawnReason`）表示原因：`death` 或 `end_portal`。旧版主机不提供这些字段。
 
 `"player_death"` 在玩家死亡时，于其死亡所在的区域触发。`source` 是伤害类型。`attacker` 是造成致命伤害的在线玩家，`killer` 是服务器记为击杀者的玩家，两者可能不同：被击退到熔岩里的玩家有击杀者，但没有攻击者。`weapon` 是击杀者当时所用武器的快照。`direct` 表示造成伤害的一方是否也亲自打出了这次伤害，因此箭矢造成的伤害为 false。这五个字段都可能不存在。
 

@@ -5148,3 +5148,12 @@
 "function.player_send_to.param.overlay" = "Vis meldingen over hotbaren i stedet for i chatten."
 "function.world_template_list.doc" = "Verdensmalene serverens eier har lagt i `world-templates`, som `world_create` tar som `source`. Hver er en linje med navnet, et mellomrom og når mappen `region` sist ble endret i Unix-millisekunder, den nyeste først. Senere versjoner kan legge til mer på linjen etter et nytt mellomrom, så les tidspunktet bare frem til det neste. Tidspunktet er når filer sist ble lagt til i eller fjernet fra mappen, så en sikkerhetskopi som oppdateres på stedet, beholder det gamle. En eier kan ha sikkerhetskopier der som en plugin gjenoppretter fra. Den leser disken hver gang, så ikke kall den hver tick. Lister høyst 4 096, som ikke alltid er de nyeste når det finnes flere, og utelater mapper uten en `region`-mappe eller med et navn `source` ikke tar. Returnerer `unsupported` når eieren ikke har satt en mappe, `io_error` hvis den ikke kan leses, og `budget_exceeded` når plugins har ventet for lenge på filer i denne ticken."
 "function.world_template_list.result" = "Linjene, tomt hvis det ikke er noen."
+
+"enum.RespawnReason.doc" = "Hvorfor en spiller respawner, i `player_respawn`. Senere versjoner kan legge til flere."
+"enum.RespawnReason.value.death" = "Spilleren døde og valgte å respawne."
+"enum.RespawnReason.value.end_portal" = "Spilleren kom tilbake gjennom End-portalen etter rulleteksten."
+"enum.RespawnReason.value.plugin" = "En plugin eller kommando respawnet spilleren."
+"event.player_respawn.field.bed_spawn" = "Om de respawner ved sengen sin. Fra 1.190."
+"event.player_respawn.field.anchor_spawn" = "Om de respawner ved respawn-ankeret sitt. Fra 1.190."
+"event.player_respawn.field.missing_respawn_block" = "Om blokken som satte respawnpunktet mangler, er blokkert eller har gått tom for ladninger, slik at de i stedet respawner ved verdens spawnpunkt. Fra 1.190."
+"event.player_respawn.field.cause" = "Hvorfor de respawner. Fra 1.190."

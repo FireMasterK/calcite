@@ -260,7 +260,7 @@ Um tick dispara no máximo 16 eventos `"status_ping"` e 16 `"pre_auth"`, então 
 | `"tab_complete"` | não | `player`, `command`, `suggestions`* |
 | `"player_teleport"` | sim | `player`, `from`, `to`*, `to_world`*, `cause`, `relatives` |
 | `"player_change_world"` | não | `player`, `from`, `to` |
-| `"player_respawn"` | não | `player`, `world`*, `at`*, `reason` |
+| `"player_respawn"` | não | `player`, `world`*, `at`*, `reason`, `bed_spawn`, `anchor_spawn`, `missing_respawn_block`, `cause` |
 | `"player_death"` | não | `player`, `pos`, `drops`*, `xp`*, `source`?, `attacker`?, `direct`?, `killer`?, `weapon`? |
 | `"player_chat"` | sim | `player`, `message`, `filter_mask`*?, `excluded_recipients`*? |
 | `"command_preprocess"` | sim | `player`?, `command`* |
@@ -370,7 +370,7 @@ Só com `handled`, o item continua na mão do jogador. Para gastá-lo e dar uma 
 
 `"virtual_interact"` avisa o plugin que criou uma [entidade que existe só em pacotes](virtual-objects.md) de que um jogador a atacou ou usou. `object` é o handle do objeto virtual. `hand`, `hit` (em relação à entidade) e `secondary` (agachado) faltam em um ataque, e os três são o que o cliente afirma, então confira tudo o que importa.
 
-`"player_respawn"` dispara antes que o servidor envie o pacote de renascimento, inclusive após os créditos do End. Um handler pode mudar `world` e `at` para esse renascimento sem mudar o ponto salvo. `"player_change_world"` dispara após o jogador entrar em outro mundo, inclusive ao renascer.
+`"player_respawn"` dispara antes que o servidor envie o pacote de renascimento, inclusive após os créditos do End. Um handler pode mudar `world` e `at` para esse renascimento sem mudar o ponto salvo. `"player_change_world"` dispara após o jogador entrar em outro mundo, inclusive ao renascer. Desde 1.190, `bed_spawn` e `anchor_spawn` dizem se ele renasce na própria cama ou âncora de renascimento, e `missing_respawn_block` se o bloco que definiu seu ponto de renascimento está ausente, obstruído ou sem cargas, então vai para o ponto de surgimento do mundo. `cause` (`RespawnReason`) diz por que ele renasce: `death` ou `end_portal`. Hosts antigos omitem estes campos.
 
 `"player_death"` dispara quando um jogador morre, na região onde ele morreu. `source` é o tipo de dano. `attacker` é o jogador conectado que causou o dano fatal, e `killer`, aquele a quem o servidor credita a morte, que pode ser outro: um jogador empurrado para a lava tem um `killer` e nenhum `attacker`. `weapon` é uma cópia da arma de `killer` naquele momento. `direct` diz se quem causou o dano também foi quem o aplicou, então é falso para uma flecha. Os cinco podem faltar.
 

@@ -158,6 +158,10 @@ Un jugador está reapareciendo.
 | `world` | [`handle:world`](README.md#handles) | sí | El mundo en el que reaparece el jugador. |
 | `at` | `vec3` | sí | La posición de reaparición del jugador. |
 | `reason` | `str` | no | Motivo inicial (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | no | Si reaparecen en su cama. Desde 1.190. |
+| `anchor_spawn` | `bool` | no | Si reaparecen en su ancla de reaparición. Desde 1.190. |
+| `missing_respawn_block` | `bool` | no | Si falta el bloque que fijó su punto de reaparición, está obstruido o agotado, por lo que reaparecen en el punto de aparición del mundo. Desde 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | no | Por qué reaparecen. Desde 1.190. |
 
 ## player_chat
 

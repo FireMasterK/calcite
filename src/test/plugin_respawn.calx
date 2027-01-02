@@ -1,0 +1,180 @@
+/// `player_respawn` says whether the respawn is by a bed or a respawn anchor, whether the block
+/// that set the spawn is gone so the player falls back to the world's spawn, and why they respawn:
+/// by death or after the End's credits.
+module test.plugin_respawn
+
+import plugin.loader.{Notice}
+import protocol.play.{PERFORM_RESPAWN, ServerboundClientCommand}
+import protocol.state.{State}
+import protocol.wire.{Writer}
+import resources.identifier.{Identifier}
+import std.env.{variable}
+import std.fs.{make_dir_all}
+import storage.level.{Spawn}
+import storage.players.{PlayerFiles}
+import test.support.hostile.{Rig, answer, load_nether, named, packet, stopped, use_on}
+import test.support.plugin_fixture.{fixture_dir, live_server, published, run_child}
+import world.pos.{BlockPos}
+
+const WATCHER: str = #"
+import calcite.{AbiError, LOG_LEVEL_INFO, RegionCtx}
+import calcite.attrs.{on, plugin}
+import calcite.kit.{Event}
+import std.nbt.{Tag}
+
+@plugin(id: "watcher", api: "1.190")
+pub struct Watcher {
+    respawn: Respawn
+}
+
+@on("player_respawn")
+pub fn respawn(ctx: RegionCtx, e: Event) ! AbiError {
+    let bed: bool = e.get("bed_spawn") ?? false
+    let anchor: bool = e.get("anchor_spawn") ?? false
+    let missing: bool = e.get("missing_respawn_block") ?? false
+    let cause: u32 = e.get("cause") ?? 99u32
+    let Tag.String(reason) = e.fields["reason"] else fail AbiError { code: -1 }
+    try ctx.log(LOG_LEVEL_INFO, "respawn {bed} {anchor} {missing} {cause} {reason}")
+}
+"#
+
+fn heard(rig: mut Rig) -> List<String> {
+    var out = List<String>()
+    let d = mut rig.server.driver.value else panic("no plugins")
+    for n in d.host.take_notices() {
+        match n {
+            Notice.Log(_, _, line) => out.push(line.copy()),
+            Notice.Faulted(f) => panic("{f.handler}: {f.message}"),
+            _ => {},
+        }
+    }
+    return out
+}
+
+fn respawn_event(lines: List<String>) -> String? {
+    for line in lines {
+        if line.starts_with("respawn ") { return some(line.copy()) }
+    }
+    return none
+}
+
+// Accepts the server's teleport and says their client's loaded, as a client does after respawning
+// or changing world.
+fn loaded(rig: mut Rig, at: usize) {
+    rig.accept_pending(at)
+    rig.send(at, named(String("player_loaded"), Writer.new()))
+}
+
+// Kills Steve, sends the client's respawn command, and returns what `player_respawn` said once
+// their new client is loaded.
+fn respawn_after_death(rig: mut Rig, at: usize) -> String {
+    _ = heard(mut rig)
+    rig.console("kill Steve")
+    rig.tick_n(2)
+    rig.send(at, packet(ServerboundClientCommand { action: PERFORM_RESPAWN }, State.Play))
+    var lines = List<String>()
+    var found: String? = none
+    var step = 0
+    while found == none and step < 200 {
+        if step % 4 == 0 { loaded(mut rig, at) }
+        rig.tick()
+        for line in heard(mut rig) { lines.push(line.copy()) }
+        if let event = respawn_event(lines) { found = some(event) }
+        step += 1
+    }
+    let event = found ?? panic("no player_respawn event: {lines}")
+    loaded(mut rig, at)
+    rig.tick_n(2)
+    return event
+}
+
+fn exercise(dir: String) {
+    var rig = live_server(dir.copy(), [])
+    let folder = "{dir}/world/players/data"
+    make_dir_all(folder.copy())!
+    rig.server.set_spawn(Spawn { dimension: Identifier.parse("overworld")!, pos: BlockPos { x: 0, y: -60, z: 0 }, yaw: 0.0f32, pitch: 0.0f32 }, 0, some(PlayerFiles { folder: folder.copy() }))
+    rig.server.open_saving(PlayerFiles { folder: folder.copy() }, "{dir}/world")
+    let steve = rig.join("Steve")
+    rig.console("gamemode survival Steve")
+    rig.tick_n(3)
+
+    // No spawn block: death takes them to the world's spawn.
+    let world_spawn = respawn_after_death(mut rig, steve)
+    assert(world_spawn == "respawn false false false 0 default", "world spawn: {world_spawn}")
+
+    // After the End credits, the reason is the End portal, with no bed or anchor.
+    rig.console("execute in minecraft:the_end run forceload add 100 0")
+    var waited = 0
+    while not rig.server.chunk_full_for_test(2, 6, 0) {
+        assert(waited < 400, "the End chunk didn't load")
+        rig.tick()
+        waited += 1
+    }
+    let placed = answer(mut rig, String("execute in minecraft:the_end run setblock 102 80 0 minecraft:end_portal"))
+    assert(placed.contains("Changed"), "setblock end portal: {placed}")
+    let moved = answer(mut rig, String("execute in minecraft:the_end run tp Steve 102.5 80.5 0.5"))
+    assert(moved.contains("Teleported"), "tp into end portal: {moved}")
+    loaded(mut rig, steve)
+    rig.tick_n(4)
+    loaded(mut rig, steve)
+    rig.tick_n(4)
+    _ = heard(mut rig)
+    rig.send(steve, packet(ServerboundClientCommand { action: PERFORM_RESPAWN }, State.Play))
+    var lines = List<String>()
+    var found: String? = none
+    var step = 0
+    while found == none and step < 200 {
+        if step % 4 == 0 { loaded(mut rig, steve) }
+        rig.tick()
+        for line in heard(mut rig) { lines.push(line.copy()) }
+        if let event = respawn_event(lines) { found = some(event) }
+        step += 1
+    }
+    let end_portal = found ?? panic("no player_respawn event after the End credits: {lines}")
+    assert(end_portal == "respawn false false false 1 end", "end portal: {end_portal}")
+    loaded(mut rig, steve)
+    rig.tick_n(2)
+
+    // A bed slept in, whose block is there.
+    rig.console("setblock 2 -60 2 minecraft:red_bed[facing=south,part=foot]")
+    rig.console("setblock 2 -60 3 minecraft:red_bed[facing=south,part=head]")
+    rig.console("tp Steve 2.5 -60 3.5")
+    loaded(mut rig, steve)
+    rig.tick_n(2)
+    loaded(mut rig, steve)
+    rig.send(steve, use_on(BlockPos { x: 2, y: -60, z: 3 }, 1))
+    rig.tick_n(2)
+    let slept = answer(mut rig, String("data get entity Steve respawn"))
+    assert(slept.contains("minecraft:overworld"), "the bed didn't set Steve's spawn: {slept}")
+    let bed = respawn_after_death(mut rig, steve)
+    assert(bed == "respawn true false false 0 bed", "bed: {bed}")
+
+    // Breaking the bed makes the same saved spawn fall back to the world's spawn.
+    rig.console("setblock 2 -60 2 minecraft:air")
+    rig.console("setblock 2 -60 3 minecraft:air")
+    rig.tick_n(1)
+    let missing = respawn_after_death(mut rig, steve)
+    assert(missing == "respawn false false true 0 default", "missing bed: {missing}")
+
+    // A charged respawn anchor in the Nether.
+    load_nether(mut rig)
+    for what in ["fill 4 99 4 12 99 12 stone", "fill 4 100 4 12 104 12 air", "setblock 8 100 8 respawn_anchor[charges=4]", "spawnpoint Steve 8 100 8"] {
+        rig.console("execute in minecraft:the_nether run {what}")
+    }
+    rig.tick_n(1)
+    let anchor = respawn_after_death(mut rig, steve)
+    assert(anchor == "respawn false true false 0 anchor", "anchor: {anchor}")
+    stopped(mut rig)
+}
+
+pub fn main() {
+    if let dir = variable("CALCITE_RESPAWN_DIR") {
+        exercise(dir)
+        println("ok")
+        return
+    }
+    let dir = fixture_dir("CALCITE_RESPAWN_FIXTURES", "watcher", WATCHER, "\"events\"", "1.190")
+    if published(dir.copy(), "CALCITE_BUILD_RESPAWN_FIXTURES", "watcher") { return }
+    run_child("plugin_respawn", "CALCITE_RESPAWN_DIR", dir)
+    println("ok")
+}

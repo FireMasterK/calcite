@@ -1348,6 +1348,16 @@ Dlaczego stworzenie zmienia się w inne w `entity_convert`. Późniejsze wersje 
 | `growth` | 6 | Kijanka dorosła. |
 | `shearing` | 7 | Ostrzyżono grzybową krowę. |
 
+### RespawnReason
+
+Dlaczego gracz się odradza, w `player_respawn`. Późniejsze wersje mogą dodawać kolejne powody.
+
+| Wartość | Liczba | Znaczenie |
+| --- | --- | --- |
+| `death` | 0 | Gracz zginął i wybrał odrodzenie. |
+| `end_portal` | 1 | Gracz wrócił przez portal End po napisach końcowych. |
+| `plugin` | 2 | Wtyczka lub komenda odrodziła gracza. |
+
 ## Układy rekordów {#layouts}
 
 Układy określają rekordy o stałej strukturze w formacie little-endian, identyczne w C, Calx i WASM. Przesunięcia i rozmiary są podane w bajtach.

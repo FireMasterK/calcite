@@ -5142,3 +5142,12 @@
 "function.player_send_to.param.overlay" = "Visa det ovanför snabbfältet i stället för i chatten."
 "function.world_template_list.doc" = "Världsmallarna som serverns ägare har lagt i `world-templates`, som `world_create` tar som `source`. Var och en är en rad med namnet, ett mellanslag och när mappen `region` senast ändrades i Unix-millisekunder, den nyaste först. Senare versioner kan lägga till mer på raden efter ännu ett mellanslag, så läs tidpunkten bara fram till nästa. Tidpunkten är när filer senast lades till i eller togs bort från mappen, så en säkerhetskopia som uppdateras på plats behåller den gamla. En ägare kan ha säkerhetskopior där som en plugin återställer från. Den läser disken varje gång, så anropa den inte varje tick. Listar högst 4 096, som inte alltid är de nyaste när det finns fler, och utelämnar mappar utan en `region`-mapp eller med ett namn som `source` inte tar. Returnerar `unsupported` när ägaren inte har angett någon mapp, `io_error` om den inte kan läsas och `budget_exceeded` när pluginer har väntat för länge på filer i den här ticken."
 "function.world_template_list.result" = "Raderna, tomt om det inte finns några."
+
+"enum.RespawnReason.doc" = "Varför en spelare återuppstår, i `player_respawn`. Senare versioner kan lägga till fler."
+"enum.RespawnReason.value.death" = "Spelaren dog och valde att återuppstå."
+"enum.RespawnReason.value.end_portal" = "Spelaren återvände genom End-portalen efter eftertexterna."
+"enum.RespawnReason.value.plugin" = "En plugin eller ett kommando lät spelaren återuppstå."
+"event.player_respawn.field.bed_spawn" = "Om spelaren återuppstår vid sin säng. Från 1.190."
+"event.player_respawn.field.anchor_spawn" = "Om spelaren återuppstår vid sitt återfödelseankare. Från 1.190."
+"event.player_respawn.field.missing_respawn_block" = "Om blocket som valde spelarens återfödelseplats saknas, är blockerat eller har slut på laddningar, så spelaren i stället återuppstår vid världens återfödelseplats. Från 1.190."
+"event.player_respawn.field.cause" = "Varför spelaren återuppstår. Från 1.190."

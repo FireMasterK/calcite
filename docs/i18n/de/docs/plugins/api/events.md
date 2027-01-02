@@ -158,6 +158,10 @@ Ein Spieler respawnt.
 | `world` | [`handle:world`](README.md#handles) | ja | Die Welt, in der der Spieler respawnt. |
 | `at` | `vec3` | ja | Die Respawn-Position des Spielers. |
 | `reason` | `str` | nein | Ursprünglicher Grund (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | nein | Ob sie am eigenen Bett respawnen. Seit 1.190. |
+| `anchor_spawn` | `bool` | nein | Ob sie am eigenen Respawn-Anker respawnen. Seit 1.190. |
+| `missing_respawn_block` | `bool` | nein | Ob der Block, der ihren Spawnpunkt festgelegt hat, fehlt, blockiert ist oder keine Ladungen mehr hat, sodass sie stattdessen am Weltspawn respawnen. Seit 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | nein | Warum sie respawnen. Seit 1.190. |
 
 ## player_chat
 

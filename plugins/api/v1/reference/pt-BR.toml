@@ -5178,3 +5178,12 @@
 "function.player_send_to.param.overlay" = "Se aparece acima da barra rápida em vez de no chat."
 "function.world_template_list.doc" = "Os modelos de mundo que o dono do servidor colocou em `world-templates`, que `world_create` aceita como `source`. Cada um é uma linha com o nome, um espaço e quando a pasta `region` mudou pela última vez em milissegundos Unix, o mais novo primeiro. Versões futuras podem acrescentar mais dados à linha depois de outro espaço, então leia a data só até o próximo. A data é de quando arquivos foram adicionados ou removidos dessa pasta pela última vez, então um backup atualizado no lugar mantém a antiga. O dono pode guardar backups ali para um plugin restaurar. Lê o disco a cada chamada, então não a chame em todo tick. Lista no máximo 4.096, que nem sempre são os mais novos quando há mais, e deixa de fora pastas sem uma pasta `region` ou com um nome que `source` não aceita. Retorna `unsupported` se o dono não configurou uma pasta, `io_error` se ela não puder ser lida e `budget_exceeded` se os plugins esperaram demais por arquivos neste tick."
 "function.world_template_list.result" = "As linhas, vazio se não houver nenhuma."
+
+"enum.RespawnReason.doc" = "Por que um jogador renasce, em `player_respawn`. Versões posteriores podem adicionar mais."
+"enum.RespawnReason.value.death" = "O jogador morreu e escolheu renascer."
+"enum.RespawnReason.value.end_portal" = "O jogador voltou pelo portal do End após os créditos."
+"enum.RespawnReason.value.plugin" = "Um plugin ou comando fez o jogador renascer."
+"event.player_respawn.field.bed_spawn" = "Se ele renasce na própria cama. Desde 1.190."
+"event.player_respawn.field.anchor_spawn" = "Se ele renasce na própria âncora de renascimento. Desde 1.190."
+"event.player_respawn.field.missing_respawn_block" = "Se o bloco que definiu seu ponto de renascimento está ausente, obstruído ou sem cargas, então ele renasce no ponto de surgimento do mundo. Desde 1.190."
+"event.player_respawn.field.cause" = "Por que ele renasce. Desde 1.190."

@@ -158,6 +158,10 @@ En spelare återuppstår.
 | `world` | [`handle:world`](README.md#handles) | ja | Världen spelaren återuppstår i. |
 | `at` | `vec3` | ja | Var spelaren återuppstår. |
 | `reason` | `str` | nej | Ursprunglig orsak (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | nej | Om spelaren återuppstår vid sin säng. Från 1.190. |
+| `anchor_spawn` | `bool` | nej | Om spelaren återuppstår vid sitt återfödelseankare. Från 1.190. |
+| `missing_respawn_block` | `bool` | nej | Om blocket som valde spelarens återfödelseplats saknas, är blockerat eller har slut på laddningar, så spelaren i stället återuppstår vid världens återfödelseplats. Från 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | nej | Varför spelaren återuppstår. Från 1.190. |
 
 ## player_chat
 

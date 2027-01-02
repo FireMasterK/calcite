@@ -5141,3 +5141,12 @@
 "function.player_send_to.param.overlay" = "Czy wyświetlić wiadomość nad paskiem szybkiego dostępu zamiast na czacie."
 "function.world_template_list.doc" = "Szablony światów, które właściciel serwera umieścił w `world-templates` i które `world_create` przyjmuje jako `source`. Każdy wiersz zawiera nazwę, spację i czas ostatniej zmiany folderu `region` w milisekundach uniksowych, od najnowszego. Późniejsze wersje mogą dodać w wierszu kolejne dane po następnej spacji, więc czytaj datę tylko do niej. Data mówi, kiedy ostatnio dodano lub usunięto pliki w tym folderze, więc kopia aktualizowana na miejscu zachowuje starą. Właściciel może tam trzymać kopie zapasowe, z których wtyczka przywraca dane. Funkcja za każdym razem czyta dysk, więc nie wywołuj jej w każdym ticku. Zwraca najwyżej 4096 szablonów, a gdy jest ich więcej, niekoniecznie najnowsze, i pomija foldery bez folderu `region` lub o nazwie, której `source` nie przyjmuje. Zwraca `unsupported`, jeśli właściciel nie ustawił folderu, `io_error`, jeśli nie da się go odczytać, oraz `budget_exceeded`, jeśli wtyczki zbyt długo czekały na pliki w tym ticku."
 "function.world_template_list.result" = "Wiersze albo pusty tekst, jeśli nie ma żadnego."
+
+"enum.RespawnReason.doc" = "Dlaczego gracz się odradza, w `player_respawn`. Późniejsze wersje mogą dodawać kolejne powody."
+"enum.RespawnReason.value.death" = "Gracz zginął i wybrał odrodzenie."
+"enum.RespawnReason.value.end_portal" = "Gracz wrócił przez portal End po napisach końcowych."
+"enum.RespawnReason.value.plugin" = "Wtyczka lub komenda odrodziła gracza."
+"event.player_respawn.field.bed_spawn" = "Czy odradzają się przy swoim łóżku. Od 1.190."
+"event.player_respawn.field.anchor_spawn" = "Czy odradzają się przy swojej kotwicy odrodzenia. Od 1.190."
+"event.player_respawn.field.missing_respawn_block" = "Czy blok wyznaczający ich punkt odrodzenia zniknął, jest zablokowany lub skończyły mu się ładunki, więc odradzają się zamiast tego przy punkcie odrodzenia świata. Od 1.190."
+"event.player_respawn.field.cause" = "Dlaczego się odradzają. Od 1.190."

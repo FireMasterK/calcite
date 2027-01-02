@@ -158,6 +158,10 @@ description: 插件可以处理的所有事件，例如玩家加入或方块被�
 | `world` | [`handle:world`](README.md#handles) | 是 | 玩家重生的世界。 |
 | `at` | `vec3` | 是 | 玩家的重生位置。 |
 | `reason` | `str` | 否 | 最初的原因 (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | 否 | 玩家是否在自己的床上重生。自 1.190 起。 |
+| `anchor_spawn` | `bool` | 否 | 玩家是否在自己的重生锚上重生。自 1.190 起。 |
+| `missing_respawn_block` | `bool` | 否 | 设置其重生点的方块是否缺失、被阻挡或已耗尽充能，导致玩家改为在世界出生点重生。自 1.190 起。 |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | 否 | 玩家重生的原因。自 1.190 起。 |
 
 ## player_chat
 

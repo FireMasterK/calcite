@@ -1348,6 +1348,16 @@ Warum sich eine Kreatur in `entity_convert` in eine andere verwandelt. Spätere 
 | `growth` | 6 | Eine Kaulquappe ist ausgewachsen. |
 | `shearing` | 7 | Eine Mooshroom wurde geschoren. |
 
+### RespawnReason
+
+Warum ein Spieler respawnt, bei `player_respawn`. Spätere Versionen können weitere Gründe ergänzen.
+
+| Wert | Zahl | Bedeutung |
+| --- | --- | --- |
+| `death` | 0 | Der Spieler ist gestorben und hat das Respawning gewählt. |
+| `end_portal` | 1 | Der Spieler kehrte nach dem Abspann durch das Endportal zurück. |
+| `plugin` | 2 | Ein Plugin oder Befehl hat den Spieler respawnt. |
+
 ## Layouts {#layouts}
 
 Layouts sind feste Datensätze in Little-Endian-Reihenfolge, die in C, Calx und WASM identisch sind. Offsets und Größen sind in Byte angegeben.

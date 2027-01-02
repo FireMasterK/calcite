@@ -1348,6 +1348,16 @@ Por que uma criatura vira outra em `entity_convert`. Versões futuras podem acre
 | `growth` | 6 | Um girino cresceu. |
 | `shearing` | 7 | Uma coguvaca foi tosquiada. |
 
+### RespawnReason
+
+Por que um jogador renasce, em `player_respawn`. Versões posteriores podem adicionar mais.
+
+| Valor | Número | Significado |
+| --- | --- | --- |
+| `death` | 0 | O jogador morreu e escolheu renascer. |
+| `end_portal` | 1 | O jogador voltou pelo portal do End após os créditos. |
+| `plugin` | 2 | Um plugin ou comando fez o jogador renascer. |
+
 ## Layouts {#layouts}
 
 Layouts são registros fixos little-endian, iguais em C, Calx e WASM. Deslocamentos e tamanhos são em bytes.

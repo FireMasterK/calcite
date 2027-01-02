@@ -260,7 +260,7 @@ W jednym ticku serwer wywołuje najwyżej 16 zdarzeń `"status_ping"` i 16 zdarz
 | `"tab_complete"` | Nie | `player`, `command`, `suggestions`* |
 | `"player_teleport"` | Tak | `player`, `from`, `to`*, `to_world`*, `cause`, `relatives` |
 | `"player_change_world"` | Nie | `player`, `from`, `to` |
-| `"player_respawn"` | Nie | `player`, `world`*, `at`*, `reason` |
+| `"player_respawn"` | Nie | `player`, `world`*, `at`*, `reason`, `bed_spawn`, `anchor_spawn`, `missing_respawn_block`, `cause` |
 | `"player_death"` | Nie | `player`, `pos`, `drops`*, `xp`*, `source`?, `attacker`?, `direct`?, `killer`?, `weapon`? |
 | `"player_chat"` | Tak | `player`, `message`, `filter_mask`*?, `excluded_recipients`*? |
 | `"command_preprocess"` | Tak | `player`?, `command`* |
@@ -370,7 +370,7 @@ Zdarzenie `"player_swing"` sygnalizuje żądanie zamachu ręką, zanim serwer je
 
 Zdarzenie `"virtual_interact"` informuje wtyczkę, która utworzyła [byt istniejący jedynie w pakietach](virtual-objects.md), o ataku gracza na ten byt lub interakcji z nim. Pole `object` to uchwyt obiektu wirtualnego. Przy ataku brakuje pól `hand`, `hit` (punkt trafienia względem bytu) i `secondary` (skradanie się). Wszystkie trzy wartości podaje klient, więc sprawdź te, od których zależy działanie wtyczki.
 
-Serwer wywołuje `"player_respawn"` przed wysłaniem pakietu odrodzenia, również po napisach końcowych w Endzie. W funkcji obsługi możesz zmienić `world` i `at` dla tego odrodzenia bez zmiany zapisanego punktu odrodzenia. Zdarzenie `"player_change_world"` występuje po przejściu gracza do innego świata, również przy odrodzeniu.
+Serwer wywołuje `"player_respawn"` przed wysłaniem pakietu odrodzenia, również po napisach końcowych w Endzie. W funkcji obsługi możesz zmienić `world` i `at` dla tego odrodzenia bez zmiany zapisanego punktu odrodzenia. Zdarzenie `"player_change_world"` występuje po przejściu gracza do innego świata, również przy odrodzeniu. Od 1.190 `bed_spawn` i `anchor_spawn` mówią, czy odradzają się przy łóżku lub kotwicy odrodzenia, a `missing_respawn_block`, czy blok wyznaczający punkt odrodzenia zniknął, jest zablokowany lub skończyły mu się ładunki, więc trafiają do punktu odrodzenia świata. `cause` (`RespawnReason`) mówi dlaczego: `death` lub `end_portal`. Starsze hosty pomijają te pola.
 
 Zdarzenie `"player_death"` występuje w chwili śmierci gracza w regionie, w którym zginął. Pole `source` określa typ obrażeń. Pole `attacker` wskazuje połączonego z serwerem gracza, który spowodował śmiertelne obrażenia, a `killer` gracza, któremu serwer przypisuje zabójstwo. Mogą to być różne osoby. Na przykład gdy ktoś zepchnie gracza do lawy, serwer odnotuje zabójcę, ale nie odnotuje napastnika. Pole `weapon` przedstawia stan broni zabójcy w chwili śmierci ofiary. Pole `direct` wskazuje, czy sprawca obrażeń zadał je bezpośrednio, więc dla strzały ma wartość false. Wszystkie te pola są opcjonalne.
 

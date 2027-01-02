@@ -158,6 +158,10 @@ tools/gen_plugin_abi.calx が plugins/api/v1/calcite_v1.toml から生成した�
 | `world` | [`handle:world`](README.md#handles) | はい | プレイヤーがリスポーンするワールド。 |
 | `at` | `vec3` | はい | プレイヤーのリスポーン位置。 |
 | `reason` | `str` | いいえ | 元の理由 (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | いいえ | 自分のベッドでリスポーンするか。1.190 以降。 |
+| `anchor_spawn` | `bool` | いいえ | 自分のリスポーンアンカーでリスポーンするか。1.190 以降。 |
+| `missing_respawn_block` | `bool` | いいえ | スポーン地点を設定したブロックが存在しない、ふさがれている、またはチャージが切れているため、代わりにワールドのスポーン地点でリスポーンするか。1.190 以降。 |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | いいえ | リスポーンする理由。1.190 以降。 |
 
 ## player_chat
 

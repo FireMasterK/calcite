@@ -158,6 +158,10 @@ Um jogador está renascendo.
 | `world` | [`handle:world`](README.md#handles) | sim | O mundo em que o jogador renasce. |
 | `at` | `vec3` | sim | A posição em que o jogador renasce. |
 | `reason` | `str` | não | Motivo original (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | não | Se ele renasce na própria cama. Desde 1.190. |
+| `anchor_spawn` | `bool` | não | Se ele renasce na própria âncora de renascimento. Desde 1.190. |
+| `missing_respawn_block` | `bool` | não | Se o bloco que definiu seu ponto de renascimento está ausente, obstruído ou sem cargas, então ele renasce no ponto de surgimento do mundo. Desde 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | não | Por que ele renasce. Desde 1.190. |
 
 ## player_chat
 

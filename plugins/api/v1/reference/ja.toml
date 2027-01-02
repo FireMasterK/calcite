@@ -5178,3 +5178,12 @@
 "function.player_send_to.param.overlay" = "チャットではなくホットバーの上に表示するか。"
 "function.world_template_list.doc" = "サーバーの所有者が `world-templates` に置いたワールドテンプレートの一覧です。`world_create` の `source` に使えます。1 行に 1 つ、名前、空白、`region` フォルダーが最後に変わった時刻（Unix ミリ秒）が入り、新しいものから順に並びます。今後のバージョンでは、さらに空白を挟んで項目が増えることがあるので、時刻は次の空白までを読んでください。時刻は、そのフォルダーに最後にファイルが追加または削除された時点です。その場で更新したバックアップの時刻は古いままです。所有者がここにバックアップを置けば、プラグインはそこから復元できます。呼び出すたびにディスクを読むので、毎ティック呼び出さないでください。最大 4,096 件で、それより多い場合は最新のものとは限りません。`region` フォルダーがないものや、`source` が受け取らない名前のものは含まれません。所有者がフォルダーを設定していなければ `unsupported`、読めなければ `io_error`、そのティックでプラグインがファイルを待ちすぎていれば `budget_exceeded` を返します。"
 "function.world_template_list.result" = "各行。1 つもなければ空。"
+
+"enum.RespawnReason.doc" = "プレイヤーがリスポーンする理由。`player_respawn` で使います。今後のバージョンで増えることがあります。"
+"enum.RespawnReason.value.death" = "プレイヤーが死亡し、リスポーンを選びました。"
+"enum.RespawnReason.value.end_portal" = "プレイヤーがクレジット後にエンドポータルから戻りました。"
+"enum.RespawnReason.value.plugin" = "プラグインまたはコマンドがプレイヤーをリスポーンさせました。"
+"event.player_respawn.field.bed_spawn" = "自分のベッドでリスポーンするか。1.190 以降。"
+"event.player_respawn.field.anchor_spawn" = "自分のリスポーンアンカーでリスポーンするか。1.190 以降。"
+"event.player_respawn.field.missing_respawn_block" = "スポーン地点を設定したブロックが存在しない、ふさがれている、またはチャージが切れているため、代わりにワールドのスポーン地点でリスポーンするか。1.190 以降。"
+"event.player_respawn.field.cause" = "リスポーンする理由。1.190 以降。"

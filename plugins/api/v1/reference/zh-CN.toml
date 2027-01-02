@@ -5178,3 +5178,12 @@
 "function.player_send_to.param.overlay" = "是否在快捷栏上方显示，而不是发到聊天栏。"
 "function.world_template_list.doc" = "服务器所有者放在 `world-templates` 中的世界模板，可作为 `world_create` 的 `source`。每行一个，依次为名称、一个空格和其 `region` 文件夹最后更改的时间（Unix 毫秒），最新的在前。以后的版本可能会在行尾再加空格和更多内容，因此时间只读到下一个空格为止。该时间是此文件夹中最后一次添加或移除文件的时间，因此就地更新的备份仍保留旧时间。所有者可以把备份放在那里，供插件从中恢复。每次调用都会读取磁盘，因此不要每刻调用。最多列出 4,096 个，超出时不一定是最新的，不包括没有 `region` 文件夹或名称不被 `source` 接受的文件夹。所有者未设置文件夹时返回 `unsupported`，无法读取时返回 `io_error`，插件在本刻等待文件过久时返回 `budget_exceeded`。"
 "function.world_template_list.result" = "各行内容，没有模板时为空。"
+
+"enum.RespawnReason.doc" = "玩家重生的原因，用于 `player_respawn`。以后的版本可能会增加更多原因。"
+"enum.RespawnReason.value.death" = "玩家死亡并选择重生。"
+"enum.RespawnReason.value.end_portal" = "玩家在通关字幕结束后通过末地传送门返回。"
+"enum.RespawnReason.value.plugin" = "插件或命令使玩家重生。"
+"event.player_respawn.field.bed_spawn" = "玩家是否在自己的床上重生。自 1.190 起。"
+"event.player_respawn.field.anchor_spawn" = "玩家是否在自己的重生锚上重生。自 1.190 起。"
+"event.player_respawn.field.missing_respawn_block" = "设置其重生点的方块是否缺失、被阻挡或已耗尽充能，导致玩家改为在世界出生点重生。自 1.190 起。"
+"event.player_respawn.field.cause" = "玩家重生的原因。自 1.190 起。"

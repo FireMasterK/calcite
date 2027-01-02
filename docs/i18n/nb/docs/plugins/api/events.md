@@ -158,6 +158,10 @@ En spiller respawner.
 | `world` | [`handle:world`](README.md#handles) | ja | Verdenen spilleren respawner i. |
 | `at` | `vec3` | ja | Hvor spilleren respawner. |
 | `reason` | `str` | nei | Opprinnelig årsak (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | nei | Om de respawner ved sengen sin. Fra 1.190. |
+| `anchor_spawn` | `bool` | nei | Om de respawner ved respawn-ankeret sitt. Fra 1.190. |
+| `missing_respawn_block` | `bool` | nei | Om blokken som satte respawnpunktet mangler, er blokkert eller har gått tom for ladninger, slik at de i stedet respawner ved verdens spawnpunkt. Fra 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | nei | Hvorfor de respawner. Fra 1.190. |
 
 ## player_chat
 

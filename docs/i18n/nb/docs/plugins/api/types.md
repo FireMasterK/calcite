@@ -1348,6 +1348,16 @@ Hvorfor et vesen blir til et annet i `entity_convert`. Senere versjoner kan legg
 | `growth` | 6 | Et rumpetroll vokste opp. |
 | `shearing` | 7 | En soppku ble klippet. |
 
+### RespawnReason
+
+Hvorfor en spiller respawner, i `player_respawn`. Senere versjoner kan legge til flere.
+
+| Virkning | Verdi | Betydning |
+| --- | --- | --- |
+| `death` | 0 | Spilleren døde og valgte å respawne. |
+| `end_portal` | 1 | Spilleren kom tilbake gjennom End-portalen etter rulleteksten. |
+| `plugin` | 2 | En plugin eller kommando respawnet spilleren. |
+
 ## Minneoppsett {#layouts}
 
 Minneoppsettene bruker faste poster i little-endian-format, likt i C, Calx og WASM. Forskyvninger og størrelser angis i byte.

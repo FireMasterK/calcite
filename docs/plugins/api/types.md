@@ -1348,6 +1348,16 @@ Why a mob turns into another in `entity_convert`. Later versions may add more.
 | `growth` | 6 | A tadpole grew up. |
 | `shearing` | 7 | A mooshroom was sheared. |
 
+### RespawnReason
+
+Why a player respawns, in `player_respawn`. Later versions may add more.
+
+| Value | Number | Means |
+| --- | --- | --- |
+| `death` | 0 | The player died and chose to respawn. |
+| `end_portal` | 1 | The player returned through the End portal after the credits. |
+| `plugin` | 2 | A plugin or command respawned the player. |
+
 ## Layouts
 
 Layouts are fixed little-endian records, the same in C, Calx and WASM. Offsets and sizes are in bytes.

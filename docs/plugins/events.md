@@ -260,7 +260,7 @@ A tick fires at most 16 `"status_ping"` and 16 `"pre_auth"` events, so a peer th
 | `"tab_complete"` | no | `player`, `command`, `suggestions`* |
 | `"player_teleport"` | yes | `player`, `from`, `to`*, `to_world`*, `cause`, `relatives` |
 | `"player_change_world"` | no | `player`, `from`, `to` |
-| `"player_respawn"` | no | `player`, `world`*, `at`*, `reason` |
+| `"player_respawn"` | no | `player`, `world`*, `at`*, `reason`, `bed_spawn`, `anchor_spawn`, `missing_respawn_block`, `cause` |
 | `"player_death"` | no | `player`, `pos`, `drops`*, `xp`*, `source`?, `attacker`?, `direct`?, `killer`?, `weapon`? |
 | `"player_chat"` | yes | `player`, `message`, `filter_mask`*?, `excluded_recipients`*? |
 | `"command_preprocess"` | yes | `player`?, `command`* |
@@ -370,7 +370,7 @@ Setting `handled` alone leaves the item in the player's hand. To spend it and gi
 
 `"virtual_interact"` tells the plugin that spawned a [packet-only entity](virtual-objects.md) that a player attacked or used it. `object` is the virtual object's handle. `hand`, `hit` (relative to the entity) and `secondary` (sneaking) are missing for an attack, and all three are what the client claims, so check anything that matters.
 
-`"player_respawn"` fires before the server sends the respawn packet, including after the End credits. A handler can change `world` and `at` for this respawn without changing the saved spawn point. `"player_change_world"` fires after the player enters a different world, including on respawn.
+`"player_respawn"` fires before the server sends the respawn packet, including after the End credits. A handler can change `world` and `at` for this respawn without changing the saved spawn point. `"player_change_world"` fires after the player enters a different world, including on respawn. Since 1.190, `bed_spawn` and `anchor_spawn` say whether they respawn at their bed or respawn anchor, and `missing_respawn_block` whether the block that set their spawn is missing, obstructed or out of charges, so they respawn at the world's spawn instead. `cause`, a `RespawnReason`, says why they respawn: `death` or `end_portal`. Older hosts omit these fields.
 
 `"player_death"` fires when a player dies, in the region where they died. `source` is the damage type. `attacker` is the connected player who caused the fatal damage, and `killer` the one the server credits, which can be someone else: a player knocked into lava has a killer and no attacker. `weapon` is a snapshot of the killer's weapon at that moment. `direct` says whether whoever caused the damage also dealt it, so it's false for an arrow. All five can be missing.
 

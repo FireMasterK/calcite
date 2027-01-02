@@ -260,7 +260,7 @@ Pro Tick löst der Server höchstens 16 Mal `"status_ping"` und 16 Mal `"pre_aut
 | `"tab_complete"` | Nein | `player`, `command`, `suggestions`* |
 | `"player_teleport"` | Ja | `player`, `from`, `to`*, `to_world`*, `cause`, `relatives` |
 | `"player_change_world"` | Nein | `player`, `from`, `to` |
-| `"player_respawn"` | Nein | `player`, `world`*, `at`*, `reason` |
+| `"player_respawn"` | Nein | `player`, `world`*, `at`*, `reason`, `bed_spawn`, `anchor_spawn`, `missing_respawn_block`, `cause` |
 | `"player_death"` | Nein | `player`, `pos`, `drops`*, `xp`*, `source`?, `attacker`?, `direct`?, `killer`?, `weapon`? |
 | `"player_chat"` | Ja | `player`, `message`, `filter_mask`*?, `excluded_recipients`*? |
 | `"command_preprocess"` | Ja | `player`?, `command`* |
@@ -370,7 +370,7 @@ Mit `handled` allein bleibt der Gegenstand in der Hand des Spielers. Wie du ihn 
 
 `"virtual_interact"` meldet dem Plugin, das eine [nur per Paket dargestellte Entität](virtual-objects.md) erzeugt hat, wenn ein Spieler sie angreift oder benutzt. `object` ist das Handle des virtuellen Objekts. Bei Angriffen fehlen `hand`, `hit` (relativ zur Entität) und `secondary` (Schleichen). Alle drei Angaben stammen vom Client. Prüfe daher alle Werte, auf die es ankommt.
 
-`"player_respawn"` tritt auf, bevor der Server das Respawn-Paket sendet, auch nach dem Abspann im Ende. Mit `world` und `at` änderst du den Ort für diesen Respawn, ohne den gespeicherten Spawnpunkt zu ändern. `"player_change_world"` folgt, sobald der Spieler eine andere Welt betreten hat, auch beim Respawn.
+`"player_respawn"` tritt auf, bevor der Server das Respawn-Paket sendet, auch nach dem Abspann im Ende. Mit `world` und `at` änderst du den Ort für diesen Respawn, ohne den gespeicherten Spawnpunkt zu ändern. `"player_change_world"` folgt, sobald der Spieler eine andere Welt betreten hat, auch beim Respawn. Seit 1.190 geben `bed_spawn` und `anchor_spawn` an, ob dieser Respawn am Bett oder am Respawn-Anker stattfindet, und `missing_respawn_block`, ob der Block, der den Spawnpunkt gesetzt hat, fehlt, blockiert ist oder keine Ladungen mehr hat, sodass sie stattdessen am Weltspawn respawnen. `cause` (`RespawnReason`) nennt den Grund: `death` oder `end_portal`. Ältere Hosts lassen diese Felder weg.
 
 `"player_death"` tritt beim Tod eines Spielers in der Region auf, in der er gestorben ist. `source` bezeichnet die Schadensart. `attacker` ist der verbundene Spieler, der den tödlichen Schaden verursacht hat. `killer` ist der Spieler, dem der Server den Tod zuschreibt. Das kann jemand anderes sein. Wer in Lava gestoßen wird, hat beispielsweise einen Bezwinger, aber keinen direkten Angreifer. `weapon` ist eine Momentaufnahme der Waffe des Bezwingers zum Todeszeitpunkt. `direct` gibt an, ob der Verursacher den Schaden selbst zugefügt hat. Bei einem Pfeil ist der Wert also false. Alle fünf Felder können fehlen.
 

@@ -14,9 +14,9 @@ pub const ABI_NAME: str = "calcite_v1"
 /// The ABI's major version. A plugin built for another major version is refused at load (D35).
 pub const ABI_MAJOR: u32 = 1
 /// The ABI's minor version. Minor versions only append.
-pub const ABI_MINOR: u32 = 189
+pub const ABI_MINOR: u32 = 190
 /// The version as `major << 16 | minor`, as `abi_version` and `calcite_v1_plugin_abi` give it.
-pub const ABI_VERSION: u32 = 0x100bd
+pub const ABI_VERSION: u32 = 0x100be
 /// The first ID `event_define` gives a plugin event.
 pub const PLUGIN_EVENT_BASE: u32 = 65536
 /// How many functions the ABI has, which is also the native host table's slot count.
@@ -2095,6 +2095,12 @@ pub const CONVERSION_CAUSE_ZOMBIFICATION: u32 = 5
 pub const CONVERSION_CAUSE_GROWTH: u32 = 6
 /// `ConversionCause.shearing`: A mooshroom was sheared.
 pub const CONVERSION_CAUSE_SHEARING: u32 = 7
+/// `RespawnReason.death`: The player died and chose to respawn.
+pub const RESPAWN_REASON_DEATH: u32 = 0
+/// `RespawnReason.end_portal`: The player returned through the End portal after the credits.
+pub const RESPAWN_REASON_END_PORTAL: u32 = 1
+/// `RespawnReason.plugin`: A plugin or command respawned the player.
+pub const RESPAWN_REASON_PLUGIN: u32 = 2
 
 /// The `status_ping` event. A client pinged the server list. Changing the fields changes the reply.
 pub const EVENT_STATUS_PING: u32 = 0

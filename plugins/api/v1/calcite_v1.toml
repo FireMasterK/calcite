@@ -12,7 +12,7 @@
 [abi]
 name = "calcite_v1"
 major = 1
-minor = 189
+minor = 190
 import_module = "calcite_v1"
 c_prefix = "calcite_v1_"
 plugin_event_base = 65536
@@ -8842,6 +8842,10 @@ fields = [
     { name = "world", type = "handle:world", mutable = true, doc = "The world they respawn in." },
     { name = "at", type = "vec3", mutable = true, doc = "Where they respawn." },
     { name = "reason", type = "str", doc = "How the server chose the destination before plugin edits. A usable bed, respawn anchor or forced position gives `bed`, `anchor` or `forced`. The world spawn gives `default`. Returning from the End gives `end`. Older servers omit this field." },
+    { name = "bed_spawn", type = "bool", doc = "Whether they respawn at their bed. Since 1.190." },
+    { name = "anchor_spawn", type = "bool", doc = "Whether they respawn at their respawn anchor. Since 1.190." },
+    { name = "missing_respawn_block", type = "bool", doc = "Whether the block that set their spawn is missing, obstructed or out of charges, so they respawn at the world's spawn instead. Since 1.190." },
+    { name = "cause", type = "enum:RespawnReason", doc = "Why they respawn. Since 1.190." },
 ]
 
 [[event]]
@@ -14158,4 +14162,14 @@ params = [
     { name = "ticks", type = "i32", doc = "Warning time in ticks." },
     { name = "buffer", type = "f64", doc = "Safe distance outside the border in blocks." },
     { name = "damage", type = "f64", doc = "Damage per block beyond the buffer." },
+]
+
+[[enum]]
+name = "RespawnReason"
+since = "1.190"
+doc = "Why a player respawns, in `player_respawn`. Later versions may add more."
+values = [
+    { name = "death", value = 0, doc = "The player died and chose to respawn." },
+    { name = "end_portal", value = 1, doc = "The player returned through the End portal after the credits." },
+    { name = "plugin", value = 2, doc = "A plugin or command respawned the player." },
 ]

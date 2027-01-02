@@ -158,6 +158,10 @@ Gracz się odradza.
 | `world` | [`handle:world`](README.md#handles) | tak | Świat, w którym gracz się odradza. |
 | `at` | `vec3` | tak | Miejsce odrodzenia gracza. |
 | `reason` | `str` | nie | Pierwotna przyczyna (`bed`, `anchor`, `forced`, `default`, `end`). |
+| `bed_spawn` | `bool` | nie | Czy odradzają się przy swoim łóżku. Od 1.190. |
+| `anchor_spawn` | `bool` | nie | Czy odradzają się przy swojej kotwicy odrodzenia. Od 1.190. |
+| `missing_respawn_block` | `bool` | nie | Czy blok wyznaczający ich punkt odrodzenia zniknął, jest zablokowany lub skończyły mu się ładunki, więc odradzają się zamiast tego przy punkcie odrodzenia świata. Od 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | nie | Dlaczego się odradzają. Od 1.190. |
 
 ## player_chat
 

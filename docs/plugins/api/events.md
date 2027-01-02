@@ -158,6 +158,10 @@ A player is respawning.
 | `world` | [`handle:world`](README.md#handles) | yes | The world they respawn in. |
 | `at` | `vec3` | yes | Where they respawn. |
 | `reason` | `str` | no | How the server chose the destination before plugin edits. A usable bed, respawn anchor or forced position gives `bed`, `anchor` or `forced`. The world spawn gives `default`. Returning from the End gives `end`. Older servers omit this field. |
+| `bed_spawn` | `bool` | no | Whether they respawn at their bed. Since 1.190. |
+| `anchor_spawn` | `bool` | no | Whether they respawn at their respawn anchor. Since 1.190. |
+| `missing_respawn_block` | `bool` | no | Whether the block that set their spawn is missing, obstructed or out of charges, so they respawn at the world's spawn instead. Since 1.190. |
+| `cause` | [`enum:RespawnReason`](types.md#respawnreason) | no | Why they respawn. Since 1.190. |
 
 ## player_chat
 
